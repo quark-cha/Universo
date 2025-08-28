@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ZENODO.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="nuevo-paradigma-para-la-unificaci%C3%B3n-de-la-f%C3%ADsica-hacia-una-teor%C3%ADa-determinista-del-espacio-tiempo">Nuevo Paradigma para la Unificación de la Física: Hacia una Teoría Determinista del Espacio-Tiempo</h1>
+<h2 id="resumen">Resumen</h2>
+<p>Este trabajo presenta un marco teórico y observacional para unificar la relatividad general y la mecánica cuántica a través de la <strong>Teoría Einstein-VED</strong> (Vibración-Espacio-Dinamismo). La teoría propone un sustrato físico fundamental donde el espacio-tiempo emerge de modos vibracionales, ofreciendo una explicación determinista para fenómenos cuánticos como el entrelazamiento y la acción a distancia, sin recurrir a la probabilidad como propiedad ontológica. Los datos observacionales del satélite Gaia revelan anomalías en las curvas de rotación galáctica que desafían el modelo cosmológico estándar ΛCDM, apoyando la necesidad de un nuevo paradigma.</p>
+<h2 id="principales-contribuciones">Principales Contribuciones</h2>
+<h3 id="1-unificaci%C3%B3n-determinista-de-la-f%C3%ADsica">1. Unificación Determinista de la Física</h3>
+<ul>
+<li><strong>Reinterpretación del entrelazamiento cuántico</strong>: Se explica como una correlación no-local inherente al sustrato espacio-temporal, no como una &quot;acción fantasma a distancia&quot;.</li>
+<li><strong>Eliminación de la aleatoriedad cuántica</strong>: La probabilidad se trata como una medida de ignorancia epistemológica, no como una propiedad fundamental de la naturaleza.</li>
+<li><strong>Sustrato VED unificador</strong>: Las partículas y fuerzas son modos vibracionales estables de este sustrato, proporcionando una base para la supersimetría natural.</li>
+</ul>
+<h3 id="2-nueva-visi%C3%B3n-del-espacio-tiempo">2. Nueva Visión del Espacio-Tiempo</h3>
+<ul>
+<li><strong>Geometrodinámica completa</strong>: El espacio-tiempo no es un fondo estático, sino una entidad dinámica de la que emerge la materia y la energía.</li>
+<li><strong>Tiempo primordial</strong>: El tiempo es una variable fundamental, no derivada, lo que permite reinterpretar el corrimiento al rojo cosmológico como un desfase temporal en lugar de expansión del universo.</li>
+</ul>
+<h3 id="3-evidencia-observacional-contra-%CE%BBcdm">3. Evidencia Observacional Contra ΛCDM</h3>
+<ul>
+<li><strong>Anomalías en curvas de rotación</strong>: Los archivos <code>80kpc.png</code>, <code>100kpc.png</code> y <code>200kpc.png</code> muestran que las velocidades orbitales aumentan con la distancia al centro galáctico, contradiciendo las predicciones de halos de materia oscura.</li>
+<li><strong>Asimetría Norte-Sur</strong>: <code>velocidad_asimetria_norte_sur.png</code> revela diferencias significativas (5.7σ) entre hemisferios, incompatible con halos esféricos.</li>
+<li><strong>Relación masa-velocidad no lineal</strong>: <code>influecia_masa_velocidad.png</code> indica que la relación estándar se rompe a grandes escalas.</li>
+</ul>
+<h2 id="marco-te%C3%B3rico-teor%C3%ADa-einstein-ved">Marco Teórico: Teoría Einstein-VED</h2>
+<p>La teoría se basa en los siguientes principios:</p>
+<ul>
+<li><strong>Determinismo fundamental</strong>: El universo es causal y determinista cuando se describe desde el sustrato VED.</li>
+<li><strong>Gravedad retardada</strong>: La velocidad finita de la gravedad (c) explica las anomalías galácticas a través del &quot;efecto látigo&quot;, donde las señales gravitacionales retardadas aceleran las estrellas periféricas.</li>
+<li><strong>Emergentismo geométrico</strong>: Propiedades como masa y carga surgen de la geometría de las vibraciones del espacio-tiempo.</li>
+</ul>
+<h2 id="contenido-del-dataset">Contenido del Dataset</h2>
+<pre class="hljs"><code><div>Universo/
+├── data/
+│   ├── kinematic_profiles/
+│   │   ├── 80kpc.png
+│   │   ├── 100kpc.png
+│   │   └── 200kpc.png
+│   ├── asymmetry_analysis/
+│   │   └── velocidad_asimetria_norte_sur.png
+│   └── mass_relations/
+│       └── influencia_masa_velocidad.png
+├── theory/
+│   ├── ES_Teoria_Einstein_VED.pdf
+│   ├── EN_Teoria_Einstein_VED.pdf
+│   ├── ES_Reinterpretacion_Incertidumbre_Cuantica.pdf
+│   └── ES_Explicacion_Determinista_Entrelazamiento.pdf
+└── analysis_scripts/
+    ├── gravity_retardation_effects.py
+    └── kinematic_analysis_tools.py
+</div></code></pre>
+<h2 id="implicaciones-para-la-f%C3%ADsica">Implicaciones para la Física</h2>
+<p>Este trabajo sugiere un cambio de paradigma en varias áreas:</p>
+<ul>
+<li><strong>Cosmología</strong>: Elimina la necesidad de materia oscura y energía oscura, reinterpretando las observaciones a través de efectos de gravedad retardada y desfases temporales.</li>
+<li><strong>Mecánica cuántica</strong>: Ofrece una base determinista para la teoría cuántica, resolviendo paradojas como el entrelazamiento.</li>
+<li><strong>Unificación</strong>: Proporciona un camino para unificar todas las fuerzas y partículas en un marco geométrico consistente.</li>
+</ul>
+<h2 id="llamado-a-la-verificaci%C3%B3n-y-colaboraci%C3%B3n">Llamado a la Verificación y Colaboración</h2>
+<p>Los resultados presentados son preliminares y se invita a la comunidad científica a:</p>
+<ul>
+<li>Verificar los análisis con conjuntos de datos independientes.</li>
+<li>Explorar las predicciones de la Teoría Einstein-VED.</li>
+<li>Contribuir al desarrollo de modelos alternativos basados en este marco.</li>
+</ul>
+<h2 id="documentaci%C3%B3n-relacionada">Documentación Relacionada</h2>
+<h3 id="teor%C3%ADa-fundamental">Teoría Fundamental:</h3>
+<ul>
+<li><strong>Teoría Einstein-VED (Español)</strong>: <a href="https://estradad.es/teorias/pdf/Teoria%20Einstein%20Ved%20(ES).pdf">Teoria Einstein Ved (ES)</a></li>
+<li><strong>Explicación Determinista del Entrelazamiento (Español)</strong>: <a href="https://estradad.es/teorias/pdf/Explicaci%C3%B3n%20Determinista%20Del%20Entrelazamiento%20(ES).pdf">Explicación Determinista Del Entrelazamiento (ES)</a></li>
+<li><strong>Reinterpretación de la Incertidumbre Cuántica (Español)</strong>: <a href="https://estradad.es/teorias/pdf/Reinterpretacion%20De%20La%20Incertidumbre%20Cuantica%20(ES).pdf">Reinterpretacion De La Incertidumbre Cuantica (ES)</a></li>
+<li><strong>Las Partículas son Estructuras de Puro Espacio-Tiempo (Español)</strong>: <a href="https://estradad.es/teorias/pdf/Las%20Particulas%20Son%20Estructuras%20De%20Puro%20Espacio%20Tiempo%20(ES).pdf">Las Particulas Son Estructuras De Puro Espacio Tiempo (ES)</a></li>
+<li><strong>Particles Are Structures of Pure Spacetime (English)</strong>: <a href="https://estradad.es/teorias/pdf/Particles%20Are%20Structures%20Of%20Pure%20Spacetime%20(EN).pdf">Particles Are Structures Of Pure Spacetime (EN)</a></li>
+</ul>
+<h3 id="an%C3%A1lisis-observacional-y-materia-oscura">Análisis Observacional y Materia Oscura:</h3>
+<ul>
+<li><strong>Medidas Estelares en la Galaxia y Consideraciones sobre la Materia Oscura (Español)</strong>: <a href="https://estradad.es/teorias/pdf/Medidas%20Estelares%20En%20La%20Galaxia%20Y%20Consideraciones%20Sobre%20La%20Materia%20Oscura%20(ES).pdf">Medidas Estelares En La Galaxia Y Consideraciones Sobre La Materia Oscura (ES)</a></li>
+<li><strong>Dark Matter Refutation (English)</strong>: <a href="https://estradad.es/teorias/pdf/Dark%20Matter%20Refutation%20By%20V%20Estrada%20Diaz%20(EN).pdf">Dark Matter Refutation By V Estrada Diaz (EN)</a></li>
+<li><strong>La Materia Oscura a Debate (Español)</strong>: <a href="https://estradad.es/teorias/pdf/La%20Materia%20Oscura%20A%20Debate%20(ES).pdf">La Materia Oscura A Debate (ES)</a></li>
+<li><strong>Dark Matter Is Controversial (English)</strong>: <a href="https://estradad.es/teorias/pdf/Dark%20Matter%20Is%20Controversial%20(EN).pdf">Dark Matter Is Controversial (EN)</a></li>
+</ul>
+<h3 id="expansi%C3%B3n-c%C3%B3smica-y-corrimiento-al-rojo">Expansión Cósmica y Corrimiento al Rojo:</h3>
+<ul>
+<li><strong>A Revolutionary Perspective On Cosmic Expansion And Redshift (English)</strong>: <a href="https://estradad.es/teorias/pdf/A%20Revolutionary%20Perspective%20On%20Cosmic%20Expansion%20And%20Redshif%20(EN).pdf">A Revolutionary Perspective On Cosmic Expansion And Redshif (EN)</a> [Nota: &quot;Redshif&quot; es probablemente un error tipográfico para &quot;Redshift&quot;]</li>
+<li><strong>The Deceleration Of The Expansion Of The Time (English)</strong>: <a href="https://estradad.es/teorias/pdf/The%20Deceleration%20Of%20The%20Expansion%20Of%20The%20Time%20(EN).pdf">The Deceleration Of The Expansion Of The Time (EN)</a></li>
+</ul>
+<h3 id="otros-documentos-relevantes">Otros Documentos Relevantes:</h3>
+<ul>
+<li><strong>Un Nuevo Modelo De Propagación Gravitacional (Español)</strong>: <a href="https://estradad.es/teorias/pdf/Un%20Nuevo%20Modelo%20De%20Propagaci%C3%B3n%20Gravitacional%20(ES).pdf">Un Nuevo Modelo De Propagación Gravitacional (ES)</a></li>
+<li><strong>Las Dimensiones De Espacio Tiempo (Español)</strong>: <a href="https://estradad.es/teorias/pdf/Las%20Dimensiones%20De%20Espacio%20Tiempo%20(ES).pdf">Las Dimensiones De Espacio Tiempo (ES)</a></li>
+<li><strong>El Espacio Tiempo En La Relatividad (Español)</strong>: <a href="https://estradad.es/teorias/pdf/El%20Espacio%20Tiempo%20En%20La%20Relatividad%20(ES).pdf">El Espacio Tiempo En La Relatividad (ES)</a>
+Todos los documentos están disponibles bajo licencia Creative Commons Attribution 4.0 International (CC BY 4.0). Para la lista completa de documentos, visite: <a href="https://estradad.es/teorias/catalogo.html">Catálogo de Teorías</a></li>
+</ul>
+<h2 id="limitaciones-y-trabajo-futuro">Limitaciones y Trabajo Futuro</h2>
+<p>Este trabajo abre nuevas vías de investigación pero requiere:</p>
+<ul>
+<li>Desarrollo matemático más formal de la Teoría Einstein-VED.</li>
+<li>Simulaciones numéricas de los efectos de gravedad retardada.</li>
+<li>Análisis de datos de misiones como JWST y Euclid para pruebas adicionales.</li>
+</ul>
+<hr>
+<p><strong>Cita recomendada:</strong></p>
+<pre class="hljs"><code><div>@dataset{estrada_2024,
+  author       = {Estrada Díaz, Víctor},
+  title        = {Towards a Deterministic Theory of Space-Time: 
+                  Unifying Quantum Mechanics and Relativity through 
+                  the Einstein-VED Framework},
+  year         = {2024},
+  publisher    = {Zenodo},
+  version      = {1.0},
+  doi          = {10.5281/zenodo.XXXXXXX},
+  url          = {https://github.com/quark-cha/Universo}
+}
+</div></code></pre>
+<p><strong>Palabras clave:</strong> unificación física, determinismo cuántico, entrelazamiento cuántico, gravedad retardada, materia oscura, energía oscura, espacio-tiempo, teoría Einstein-VED.</p>
+
+</body>
+</html>
